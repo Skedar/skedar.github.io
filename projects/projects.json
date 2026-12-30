@@ -3,7 +3,7 @@
     {
       "id": "PRJ-001",
       "title": "Skedar Corporation",
-      "description": "Um backup digital do meu cérebro.",
+      "description": "Um backup digital do meu cérebro em formato de blog.",
       "fullDescription": "Meu blog pessoal com diversas informações relacionadas à culinária, DIY, tech, análises, cyberpunk, pensamentos e outros gostos duvidosos.",
       "status": "active",
       "category": "web",
@@ -151,7 +151,7 @@
       "lastUpdated": "2025-10-25T08:30:23Z"
     },
     {
-      "id": "PRJ-666",
+      "id": "PRJ-011",
       "title": "Cyberpunk Archive",
       "description": "Arquivo cronológico dedicado ao cyberpunk, reunindo obras, autores, conceitos e recursos do gênero.",
       "fullDescription": "Cyberpunk Archive é um arquivo digital, cronológico e orientado por fontes dedicado à preservação e organização do gênero cyberpunk. O projeto reúne obras, autores, conceitos, movimentos e recursos oficiais em uma interface pública de consulta.",
@@ -162,6 +162,36 @@
       "imageUrl": "",
       "imageAlt": "",
       "liveUrl": "https://skedar.github.io/projects/cyberpunk-archive/",
+      "repoUrl": "",
+      "lastUpdated": "2026-08-24T00:10:00Z"
+    },
+    {
+      "id": "PRJ-012",
+      "title": "Game Vibes Launcher",
+      "description": "Mini launcher para desenvolver e jogar games vibecodados",
+      "fullDescription": "Game Vibes Launcher é um mini launcher para jogos vibecodados, permitindo uma experiência de navegação simplificada e eficiente.",
+      "status": "active",
+      "category": "web",
+      "technologies": ["GitHub Pages", "Curadoria", "Pesquisa"],
+      "terminalFile": "game-vibes-launcher.sh",
+      "imageUrl": "",
+      "imageAlt": "",
+      "liveUrl": "https://skedar.github.io/projects/game-vibes-launcher/",
+      "repoUrl": "",
+      "lastUpdated": "2026-12-29T18:30:00Z"
+    },
+    {
+      "id": "PRJ-013",
+      "title": "3D Image Generator (WIP)",
+      "description": "Gerador de imagens 3D animadas para uso em projetos de design e desenvolvimento.",
+      "fullDescription": "O Animated 3D Image Generator é uma ferramenta que permite criar e manipular imagens 3D animadas, ideal para projetos de design, marketing e desenvolvimento de software.",
+      "status": "active",
+      "category": "web",
+      "technologies": ["GitHub Pages", "Curadoria", "Pesquisa"],
+      "terminalFile": "animated-3d-image-generator.sh",
+      "imageUrl": "",
+      "imageAlt": "",
+      "liveUrl": "https://skedar.github.io/projects/animated-3d-image-generator/",
       "repoUrl": "",
       "lastUpdated": "2026-08-24T00:10:00Z"
     }
