@@ -1,11 +1,11 @@
-import { createGlitchFrame } from '../../js/glitch-core.js';
-import { HUD } from '../../js/hud.js';
-import { ProjectManager } from '../../js/projects.js';
-import { Terminal } from '../../js/terminal.js';
-import { THEMES, applyTheme, loadSavedThemeId } from '../../js/themes.js';
-import { CalculatorApp } from './calc.js';
-import { MailApp } from './mail.js';
-import { WindowManager } from './wm.js';
+import { createGlitchFrame } from '../../js/glitch-core.js?v=2';
+import { HUD } from '../../js/hud.js?v=2';
+import { ProjectManager } from '../../js/projects.js?v=2';
+import { Terminal } from '../../js/terminal.js?v=2';
+import { THEMES, applyTheme, loadSavedThemeId } from '../../js/themes.js?v=2';
+import { CalculatorApp } from './calc.js?v=2';
+import { MailApp } from './mail.js?v=2';
+import { WindowManager } from './wm.js?v=2';
 const glitchTimers = new WeakMap();
 const GLYPH_FRAMES = [
 ' /\\\n/__\\',

@@ -1,4 +1,4 @@
-import { applyTheme, hexToRgbString, loadSavedThemeId } from '../js/themes.js';
+import { applyTheme, hexToRgbString, loadSavedThemeId } from '../js/themes.js?v=2';
 const theme = applyTheme(loadSavedThemeId(), { persist: false });
 const canvas = document.getElementById('arcade-canvas');
 const ctx = canvas.getContext('2d');

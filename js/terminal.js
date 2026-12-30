@@ -10,7 +10,7 @@ normalizeVirtualPath,
 parseCommand,
 resolveVirtualTargetUrl,
 sanitizeNavigationUrl,
-} from './terminal-core.js';
+} from './terminal-core.js?v=2';
 const MAX_HISTORY = 50;
 const MAX_OUTPUT_LINES = 200;
 const INTRO_LINES = [

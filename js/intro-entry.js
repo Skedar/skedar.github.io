@@ -1,5 +1,5 @@
-import { DataDyneIntro } from './intro.js';
-import { applyTheme, loadSavedThemeId } from './themes.js';
+import { DataDyneIntro } from './intro.js?v=2';
+import { applyTheme, loadSavedThemeId } from './themes.js?v=2';
 function bootRootIntro() {
 const activeTheme = applyTheme(loadSavedThemeId(), { persist: false });
 const params = new URLSearchParams(window.location.search);

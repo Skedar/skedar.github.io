@@ -1,4 +1,4 @@
-import { createGlitchFrame } from './glitch-core.js';
+import { createGlitchFrame } from './glitch-core.js?v=2';
 const cardGlitchTimers = new WeakMap();
 function sanitizeProjectUrl(value, base = window.location.href) {
 if (typeof value !== 'string') return null;

@@ -1,4 +1,4 @@
-import { DARK_RETURN_WARP_COLORS, THEMES, applyTheme, hexToRgbString } from './themes.js';
+import { DARK_RETURN_WARP_COLORS, THEMES, applyTheme, hexToRgbString } from './themes.js?v=2';
 const FONT_PX = 12;
 const CELL_W = 7.4;
 const CELL_H = 15;

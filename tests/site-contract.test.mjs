@@ -156,7 +156,7 @@ test('locks outer viewport to prevent scrollbars and keeps project categories/ar
 
 test('wires the terminal module with Omarchy-style fetch and human welcome', async () => {
     const [osApp, terminal] = await Promise.all([read('site/js/os-app.js'), read('js/terminal.js')]);
-    assert.match(osApp, /from\s*['"]\.\.\/\.\.\/js\/terminal\.js['"]/);
+    assert.match(osApp, /from\s*['"]\.\.\/\.\.\/js\/terminal\.js(?:\?[^'"]*)?['"]/);
     assert.match(terminal, /Welcome, human\./);
     assert.match(terminal, /Type \/help\. or \/h\. for the command list/);
     assert.match(terminal, /shell@project:\/home\$ auth/);
