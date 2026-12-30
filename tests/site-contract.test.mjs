@@ -102,8 +102,13 @@ test('/site/ emulates full dataDyne OS boot, macOS/Omarchy global topbar, and re
         'SEU E-MAIL must appear above PARA: contato@skedar.com.br',
     );
     assert.match(siteHtml, /class="modal-top"/);
+    assert.match(siteHtml, /TERMINAL\.SH/);
+    assert.doesNotMatch(siteHtml, /CONSOLE\.SH/);
     assert.match(siteHtml, /PROJETOS\.EXE/);
     assert.doesNotMatch(siteHtml, /PROJETOS\.APP/);
+    assert.match(siteHtml, /ARQUIVOS\.DIR/);
+    assert.doesNotMatch(siteHtml, /ARQUIVO\.DIR/);
+    assert.match(siteHtml, /class="os-svg-icon"/);
     assert.match(siteHtml, /data-os-action="games"/);
     assert.match(siteHtml, /CALC\.EXE/);
     assert.match(siteHtml, /MAIL\.EXE/);
