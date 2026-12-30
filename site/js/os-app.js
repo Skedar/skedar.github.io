@@ -192,13 +192,16 @@ window.location.href = '../?return=1';
 this.updateTopbarWindow(null);
 }
 updateTopbarWindow(activeWin) {
+const barWin = document.getElementById('os-topbar-window');
 if (!activeWin) {
 if (this.topbarIcon) this.topbarIcon.textContent = '◎';
 if (this.topbarTitle) this.topbarTitle.textContent = 'dataDyne OS';
 if (this.topbarPath) this.topbarPath.textContent = '/site';
 if (this.topbarControls) this.topbarControls.hidden = true;
+barWin?.classList.add('is-idle');
 return;
 }
+barWin?.classList.remove('is-idle');
 if (this.topbarIcon) this.topbarIcon.textContent = activeWin.icon;
 if (this.topbarTitle) this.topbarTitle.textContent = activeWin.title;
 if (this.topbarPath) this.topbarPath.textContent = activeWin.path;

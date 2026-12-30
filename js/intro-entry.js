@@ -1,4 +1,4 @@
-import { DataDyneIntro } from './intro.js?v=2';
+import { DataDyneIntro } from './intro.js?v=4';
 import { applyTheme, loadSavedThemeId } from './themes.js?v=2';
 function bootRootIntro() {
 const activeTheme = applyTheme(loadSavedThemeId(), { persist: false });
