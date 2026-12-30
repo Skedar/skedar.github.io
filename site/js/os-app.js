@@ -1,6 +1,6 @@
 import { createGlitchFrame } from '../../js/glitch-core.js?v=2';
 import { HUD } from '../../js/hud.js?v=2';
-import { ProjectManager } from '../../js/projects.js?v=2';
+import { ProjectManager } from '../../js/projects.js?v=6';
 import { Terminal } from '../../js/terminal.js?v=2';
 import { THEMES, applyTheme, loadSavedThemeId } from '../../js/themes.js?v=2';
 import { CalculatorApp } from './calc.js?v=2';
@@ -410,19 +410,57 @@ scheduleGlyphGlitch();
 }
 setupAmbientGlitches() {
 const logo = document.getElementById('site-logo');
-if (!logo) return;
+if (logo) {
 logo.addEventListener('mouseenter', () => this.triggerGlitchEffect(logo));
+}
+document.querySelectorAll('.os-app-icon').forEach((icon) => {
+icon.addEventListener('mouseenter', () => this.triggerIconGlitch(icon));
+icon.addEventListener('click', () => this.triggerIconGlitch(icon));
+});
 if (this.prefersReducedMotion()) return;
 const scheduleNext = () => {
-const tid = window.setTimeout(() => {
-if (!document.hidden && !this.prefersReducedMotion()) {
-this.triggerGlitchEffect(logo);
+this.ambientTimerId = window.setTimeout(() => {
+if (!document.hidden && !this.prefersReducedMotion() && this.bootFinished) {
+this.runRandomAmbientGlitch(logo);
 }
 scheduleNext();
-}, 4200 + Math.random() * 7800);
-this.timers.push(tid);
+}, 3200 + Math.random() * 4200);
 };
 scheduleNext();
+}
+triggerIconGlitch(icon) {
+if (this.prefersReducedMotion() || !icon) return;
+if (icon.classList.contains('glitching')) return;
+icon.classList.add('glitching');
+window.setTimeout(() => icon.classList.remove('glitching'), 420);
+const label = icon.querySelector('.os-app-name');
+if (label instanceof HTMLElement) {
+this.scrambleGlitchLabel(label);
+}
+}
+runRandomAmbientGlitch(logo) {
+const visibleCards = [];
+for (const winId of ['win-projects', 'win-archive']) {
+const win = document.getElementById(winId);
+if (win && !win.hidden && !win.classList.contains('is-minimized')) {
+win.querySelectorAll('.project-card').forEach((c) => visibleCards.push(c));
+}
+}
+const roll = Math.random();
+if (visibleCards.length > 0 && roll < 0.52) {
+const card = visibleCards[Math.floor(Math.random() * visibleCards.length)];
+this.projectManager?.triggerGlitchOnCard(card, false);
+return;
+}
+if (roll < 0.84) {
+const icons = Array.from(document.querySelectorAll('.os-app-icon'));
+if (icons.length > 0) {
+const icon = icons[Math.floor(Math.random() * icons.length)];
+this.triggerIconGlitch(icon);
+return;
+}
+}
+if (logo) this.triggerGlitchEffect(logo);
 }
 addScanlineEffect() {
 if (document.querySelector('.scanline-overlay')) return;
@@ -470,6 +508,7 @@ state.timerId = window.setTimeout(step, 50);
 step();
 }
 destroy() {
+if (this.ambientTimerId) window.clearTimeout(this.ambientTimerId);
 if (this.boundOutsideThemeClick) {
 document.removeEventListener('click', this.boundOutsideThemeClick);
 }

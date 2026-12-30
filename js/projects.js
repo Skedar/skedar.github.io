@@ -817,12 +817,11 @@ window
 ) {
 return;
 }
-if (
-isHover
-&& Math.random() > 0.3
-) {
+if (isHover && card.classList.contains('glitching')) {
 return;
 }
+card.classList.remove('glitching');
+void card.offsetWidth;
 card.classList.add(
 'glitching'
 );
@@ -831,7 +830,7 @@ window.setTimeout(
 card.classList.remove(
 'glitching'
 ),
-300
+440
 );
 const title =
 card.querySelector(
